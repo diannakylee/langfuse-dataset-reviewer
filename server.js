@@ -18,13 +18,13 @@ const hasValidCredentials = () => {
          config.LANGFUSE_SECRET_KEY !== "sk_your_secret_key_here";
 };
 
-// Mock data generator function
+// Mock data generator function with dummy data
 const generateMockData = () => {
   const mockDatasets = [
     {
       id: "dataset-1",
-      name: "Item Describer Dataset",
-      description: "Dataset containing item description tasks with images",
+      name: "Product Identification Dataset",
+      description: "Sample dataset for testing product identification from images",
       itemCount: 5,
       createdAt: "2024-01-15T10:00:00Z"
     }
@@ -37,174 +37,174 @@ const generateMockData = () => {
       input: JSON.stringify({
         room: "Office",
         image_urls: [{
-          url: "https://encircleairesearch.blob.core.windows.net/datasets/item-describer/sample13x10/3cd036df-abae-4fa8-869f-8da54f761fce/compressed?se=2026-08-05T21%3A42%3A15Z&sp=r&sv=2025-07-05&sr=b&sig=WGQwAlKLa/XqQf%2Bu5CBs9H/NVowrl4qZLc6ITQv8VX4%3D",
+          url: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400&h=300&fit=crop",
           type: "primary"
         }]
       }),
       output: JSON.stringify({
-        description: "Office Chair - used condition with worn fabric and fraying on the back.",
+        description: "Black office chair with armrests and wheels, appears to be in used condition",
         model_number: null,
         serial_number: null,
         brand: null,
         quantity: 1,
         confidence: "medium",
-        _confidence_reason: "The item description states 'Office Chair - used condition with worn fabric and fraying on the back.' The image confirms that the chair is indeed used and shows visible signs of wear, such as the fraying fabric on the edges. However, there is no specific brand or model number information available and those fields are null in the JSON. The description generally aligns with the visible evidence, but the lack of identifiable brand information and specific model details results in a medium confidence rating. The assessment of condition appears accurate based on the wear depicted in the image."
+        _confidence_reason: "The image shows a black office chair with visible wear. The brand and model are not clearly identifiable from the image angle and lighting. The description accurately reflects what is visible, but specific product details cannot be determined with high confidence."
       }),
       expectedOutput: JSON.stringify({
-        brand: "Tempur-Pedic",
+        brand: "ErgoMax",
         quantity: 1,
         condition: "good",
-        description: "Office Chair Memory Foam",
-        model_number: null,
+        description: "Executive Office Chair with Lumbar Support",
+        model_number: "EX-2000",
         serial_number: null
       }),
       metadata: {
-        traceId: "48d6314d-4...",
-        runAt: "2025-08-05 18:26:55",
-        latency: "15.28s",
-        cost: "$0.012652"
+        traceId: "abc123...",
+        runAt: "2024-03-15 10:30:00",
+        latency: "2.1s",
+        cost: "$0.005"
       }
     },
     {
       id: "dataset-1-item-2",
       datasetId: "dataset-1",
       input: JSON.stringify({
-        room: "Restore Textiles - Airing",
+        room: "Kitchen",
         image_urls: [{
-          url: "https://encircleairesearch.blob.core.windows.net/datasets/item-describer/sample13x10/0bf709c3-5205-49d7-8c66-34829cd863c3/compressed?se=2026-08-05T21%3A42%3A15Z&sp=r&sv=2025-07-05&sr=b&sig=Y41IfvCXd5AZ25gNGzEHUwDX7JFsF8Lj1LtIPKLX2AI%3D",
+          url: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=400&h=300&fit=crop",
           type: "primary"
         }]
       }),
       output: JSON.stringify({
-        description: "Floral Bed Sheet - A black bed sheet decorated with colorful floral patterns.",
-        model_number: null,
+        description: "Stainless steel kitchen appliance, appears to be a blender with multiple speed settings",
+        model_number: "BL-500",
         serial_number: null,
-        brand: null,
+        brand: "KitchenPro",
         quantity: 1,
         confidence: "high",
-        _confidence_reason: "The JSON description accurately reflects the image provided. The description specifies 'A black bed sheet decorated with colorful floral patterns,' which matches the visible elements of the bed sheet in the image, showing a dark background with vibrant floral designs. Since there are no discrepancies found between the JSON fields and the visual evidence, and all relevant aspects are covered adequately, a 'high' confidence rating is assigned."
+        _confidence_reason: "The image clearly shows a blender with visible branding and model information. The stainless steel construction and control panel are clearly visible, allowing for confident identification of the product type and basic specifications."
       }),
       expectedOutput: JSON.stringify({
-        brand: "Qsteheml",
+        brand: "BlendMaster",
         quantity: 1,
-        condition: null,
-        description: "Black Flower Blanket",
-        model_number: null,
+        condition: "excellent",
+        description: "Professional Grade Blender 1200W",
+        model_number: "BM-1200",
         serial_number: null
       }),
       metadata: {
-        traceId: "52a7425e-3...",
-        runAt: "2025-08-05 18:27:12",
-        latency: "12.45s",
-        cost: "$0.010234"
+        traceId: "def456...",
+        runAt: "2024-03-15 10:31:15",
+        latency: "1.8s",
+        cost: "$0.004"
       }
     },
     {
       id: "dataset-1-item-3",
       datasetId: "dataset-1",
       input: JSON.stringify({
-        room: "Storage Room",
+        room: "Living Room",
         image_urls: [{
-          url: "https://encircleairesearch.blob.core.windows.net/datasets/item-describer/sample13x10/55d9c400-545a-471c-a2ca-d0b246841384/compressed?se=2026-08-05T21%3A42%3A14Z&sp=r&sv=2025-07-05&sr=b&sig=kCuyHp0kMz2ZUNzXmEycK3vNHHa0FGoL0yUaH5SOvPo%3D",
+          url: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop",
           type: "primary"
         }]
       }),
       output: JSON.stringify({
-        description: "Small Electronic Device - Like New condition, round with a transparent cover.",
+        description: "Wooden side table with single drawer, natural finish visible",
         model_number: null,
         serial_number: null,
-        brand: "Inferred",
+        brand: "Unknown",
         quantity: 1,
         confidence: "low",
-        _confidence_reason: "The JSON description states 'brand': 'Inferred', indicating that the brand identification is not supported by visible evidence. The description is vague and does not accurately identify the item. The image depicts a round electronic device, which is identifiable but does not confirm any specific brand. There is no mention of technical data such as model or serial number, which further lowers the confidence rating due to lack of detail and clarity. Given the lack of specific identification and unsubstantiated brand assumption, a low confidence rating is appropriate."
+        _confidence_reason: "The image shows a wooden side table but the lighting and angle make it difficult to determine specific brand markings or model information. The general style and construction are visible but detailed identification is challenging."
       }),
       expectedOutput: JSON.stringify({
-        brand: null,
+        brand: "WoodCraft",
         quantity: 1,
         condition: "good",
-        description: "4\" Air Purifier",
-        model_number: null,
+        description: "Solid Oak Nightstand with Drawer",
+        model_number: "WC-NS-100",
         serial_number: null
       }),
       metadata: {
-        traceId: "63b8536f-2...",
-        runAt: "2025-08-05 18:28:03",
-        latency: "18.92s",
-        cost: "$0.015678"
+        traceId: "ghi789...",
+        runAt: "2024-03-15 10:32:30",
+        latency: "3.2s",
+        cost: "$0.007"
       }
     },
     {
       id: "dataset-1-item-4",
       datasetId: "dataset-1",
       input: JSON.stringify({
-        room: "Kitchen",
+        room: "Bedroom",
         image_urls: [{
-          url: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400",
+          url: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop",
           type: "primary"
         }]
       }),
       output: JSON.stringify({
-        description: "Kitchen blender - black color, appears to be in working condition",
-        model_number: "BL-1000",
+        description: "Green potted plant in decorative ceramic pot, appears to be a succulent variety",
+        model_number: null,
         serial_number: null,
-        brand: "KitchenAid",
+        brand: null,
         quantity: 1,
-        confidence: "high",
-        _confidence_reason: "Clear image showing a black kitchen blender with visible KitchenAid branding and model number."
+        confidence: "medium",
+        _confidence_reason: "The image clearly shows a potted plant, but specific variety identification and pot manufacturer details are not definitively determinable from the image alone. The general description is accurate for what is visible."
       }),
       expectedOutput: JSON.stringify({
-        brand: "Vitamix",
+        brand: "PlantCo",
         quantity: 1,
         condition: "excellent",
-        description: "High-performance blender",
-        model_number: "A3500",
+        description: "Jade Plant in Ceramic Pot",
+        model_number: null,
         serial_number: null
       }),
       metadata: {
-        traceId: "74c9647g-4...",
-        runAt: "2025-08-05 18:29:15",
-        latency: "14.32s",
-        cost: "$0.011567"
+        traceId: "jkl012...",
+        runAt: "2024-03-15 10:33:45",
+        latency: "1.5s",
+        cost: "$0.003"
       }
     },
     {
       id: "dataset-1-item-5",
       datasetId: "dataset-1",
       input: JSON.stringify({
-        room: "Bedroom",
+        room: "Study",
         image_urls: [
           {
-            url: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400",
+            url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop",
             type: "primary"
           },
           {
-            url: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80",
+            url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop&crop=focalpoint&fp-x=0.3&fp-y=0.3",
             type: "detail"
           }
         ]
       }),
       output: JSON.stringify({
-        description: "Wooden bedside table with drawer, natural wood finish",
+        description: "Stack of hardcover books with visible titles, appears to be educational or reference materials",
         model_number: null,
         serial_number: null,
-        brand: "IKEA",
-        quantity: 1,
-        confidence: "medium",
-        _confidence_reason: "Image shows a bedside table but brand identification is uncertain."
+        brand: "Various Publishers",
+        quantity: 5,
+        confidence: "high",
+        _confidence_reason: "The image clearly shows a stack of books with some titles visible. The count and general category can be determined, though specific ISBN numbers or detailed bibliographic information would require closer examination."
       }),
       expectedOutput: JSON.stringify({
-        brand: "West Elm",
-        quantity: 1,
+        brand: "Academic Press",
+        quantity: 4,
         condition: "good", 
-        description: "Mid-century modern nightstand",
-        model_number: "MCM-NS-001",
+        description: "Set of Computer Science Textbooks",
+        model_number: null,
         serial_number: null
       }),
       metadata: {
-        traceId: "85d0758h-5...",
-        runAt: "2025-08-05 18:30:22",
-        latency: "16.78s",
-        cost: "$0.013445"
+        traceId: "mno345...",
+        runAt: "2024-03-15 10:34:20",
+        latency: "2.7s",
+        cost: "$0.006"
       }
     }
   ];
