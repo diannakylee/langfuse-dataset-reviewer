@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langfuse Dataset Reviewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Langfuse Dataset Reviewer</h1>
+            <div class="status-indicator">
+                <span id="connection-status">Connecting...</span>
+                <span id="mock-indicator" class="hidden">Using Mock Data</span>
+            </div>
+        </header>
+
+        <main>
+            <div id="dataset-selection" class="view">
+                <div class="section-header">
+                    <h2>Available Datasets</h2>
+                    <p>Select a dataset to begin evaluation</p>
+                </div>
+                <div id="datasets-container" class="datasets-grid">
+                    <div class="loading">Loading datasets...</div>
+                </div>
+            </div>
+
+            <div id="dataset-review" class="view hidden">
+                <div class="review-header">
+                    <button id="back-to-datasets" class="btn btn-secondary">← Back</button>
+                    <div class="dataset-info">
+                        <h2 id="current-dataset-name">Dataset Name</h2>
+                        <div class="progress-info">
+                            <span id="current-item-number">1</span> of <span id="total-items">0</span> items
+                            <div class="progress-bar">
+                                <div id="progress-fill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="export-results" class="btn btn-outline">Export Results</button>
+                </div>
+
+                <div class="review-content">
+                    <!-- Image Viewer and Comparison Table -->
+                    <div class="content-columns">
+                        <!-- Image Viewer Section -->
+                        <div class="image-viewer-section">
+                            <h3>Trace Input</h3>
+                            <div id="image-viewer" class="image-viewer">
+                                <div id="main-image-container" class="main-image-container">
+                                    <img id="main-image" src="" alt="Trace image" class="main-image hidden">
+                                    <div class="no-image-placeholder">No image available</div>
+                                </div>
+                                
+                                <!-- Image Navigation -->
+                                <div id="image-nav" class="image-nav hidden">
+                                    <button id="prev-image" class="image-nav-btn">‹</button>
+                                    <div id="image-indicators" class="image-indicators"></div>
+                                    <button id="next-image" class="image-nav-btn">›</button>
+                                </div>
+                                
+                                <!-- Thumbnails -->
+                                <div id="image-thumbnails" class="image-thumbnails hidden"></div>
+                            </div>
+                            
+                            <!-- Room and Metadata -->
+                            <div id="trace-metadata" class="trace-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Room:</span>
+                                    <span id="room-value" class="metadata-value">—</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comparison Table Section -->
+                        <div class="comparison-section">
+                            <h3>Output Comparison</h3>
+                            <div class="comparison-table-container">
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Field</th>
+                                            <th>AI Output</th>
+                                            <th>Expected Output</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="comparison-table-body">
+                                        <!-- Table rows will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Width Notes Section -->
+                <div class="notes-section">
+                    <div class="notes-header">
+                        <h3>📝 Notes & Comments</h3>
+                        <div class="quick-eval-notice">
+                            <p>💡 Use ← → arrow keys to navigate, Tab to save</p>
+                        </div>
+                    </div>
+                    
+                    <form id="evaluation-form" class="evaluation-form">
+                        <div class="form-group">
+                            <label for="evaluation-comment">Explain field validations or note corrections needed:</label>
+                            <textarea id="evaluation-comment" placeholder="Brand identification missing - should be Tempur-Pedic..." required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="prev-item" class="btn btn-secondary">← Previous</button>
+                            <button type="submit" class="btn btn-primary">Save (Tab)</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
